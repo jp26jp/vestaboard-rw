@@ -1,0 +1,35 @@
+site_name: vestaboard-rw
+site_description: Typed Python client for Vestaboard Read/Write API
+
+theme:
+  name: material
+
+plugins:
+  - search
+  - mkdocstrings:
+      handlers:
+        python:
+          options:
+            docstring_style: google
+            show_source: false
+
+markdown_extensions:
+  - admonition
+  - pymdownx.superfences
+  - pymdownx.highlight
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Overview: getting-started/index.md
+      - Installation: getting-started/installation.md
+      - Authentication: getting-started/authentication.md
+      - Quickstart: getting-started/quickstart.md
+  - API:
+      - Overview: api/index.md
+      - Read/Write: api/read-write.md
+  - Reference:
+      - Overview: reference/index.md
+      - Data Types: reference/data-types.md
+      - Exceptions: reference/exceptions.md
+

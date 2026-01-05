@@ -1,0 +1,4 @@
+## Data types
+
+::: vestaboard.models
+
