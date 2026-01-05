@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import importlib
 from typing import Optional
 
 from vestaboard.read_write import ReadWriteClient
@@ -37,13 +38,19 @@ class VestaboardClient:
     ) -> None:
         if load_dotenv:
             try:
-                from dotenv import load_dotenv as _load_dotenv
+                dotenv_module = importlib.import_module("dotenv")
             except ImportError as exc:  # pragma: no cover
                 raise ImportError(
                     "python-dotenv is not installed. Install with: "
                     "pip install 'vestaboard-rw[dotenv]'"
                 ) from exc
-            _load_dotenv()
+
+            load_dotenv_fn = getattr(dotenv_module, "load_dotenv", None)
+            if load_dotenv_fn is None:  # pragma: no cover
+                raise ImportError(
+                    "python-dotenv is installed but does not provide load_dotenv()."
+                )
+            load_dotenv_fn()
 
         self._api_key = api_key
         self._base_url = base_url

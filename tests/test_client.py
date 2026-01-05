@@ -1,4 +1,3 @@
-import builtins
 import sys
 import types
 
@@ -43,20 +42,12 @@ def test_rw_alias_returns_same_subclient() -> None:
 def test_load_dotenv_raises_helpful_error_when_missing(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    real_import = builtins.__import__
-
-    def fake_import(
-        name: str,
-        globals: object = None,
-        locals: object = None,
-        fromlist: tuple[str, ...] = (),
-        level: int = 0,
-    ) -> object:
+    def fake_import_module(name: str) -> object:
         if name == "dotenv":
             raise ImportError("nope")
-        return real_import(name, globals, locals, fromlist, level)
+        raise AssertionError("Unexpected importlib.import_module call.")
 
-    monkeypatch.setattr(builtins, "__import__", fake_import)
+    monkeypatch.setattr("vestaboard.client.importlib.import_module", fake_import_module)
     with pytest.raises(ImportError) as exc:
         VestaboardClient(load_dotenv=True)
     assert "python-dotenv" in str(exc.value)
