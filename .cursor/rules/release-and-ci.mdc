@@ -1,0 +1,43 @@
+---
+description: vestaboard-rw release + CI + PyPI publishing conventions
+globs:
+  - "**/*"
+---
+
+## Project identity
+
+- **GitHub repo**: `https://github.com/jp26jp/vestaboard-rw` (default branch: `main`)
+- **PyPI package**: `vestaboard-rw`
+- **Import package**: `vestaboard`
+
+## Quality gates (must stay green)
+
+CI runs these checks. Keep changes compliant:
+
+- `flake8 vestaboard tests`
+- `black --check .`
+- `mypy vestaboard`
+- `pytest --cov=vestaboard` (coverage gate is enforced)
+
+Workflows:
+- CI: `.github/workflows/ci.yml`
+- Release: `.github/workflows/release.yml`
+
+## Releasing to PyPI (GitHub Actions)
+
+Publishing is automated via the Release workflow:
+
+- **Version bump**: update both:
+  - `pyproject.toml` → `[project].version`
+  - `vestaboard/__init__.py` → `__version__`
+  Versions must match.
+- **Tagging**: create a tag like `vX.Y.Z` and push tags to trigger the workflow.
+- **Secrets**: PyPI upload uses the GitHub Actions secret `PYPI_API_TOKEN`.
+  - Never commit API tokens/credentials into the repository.
+
+## Docs
+
+- MkDocs config: `mkdocs.yml`
+- Docs content: `docs/`
+- Build locally: `pip install -e '.[docs]' && mkdocs build`
+
