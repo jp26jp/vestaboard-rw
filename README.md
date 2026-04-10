@@ -76,3 +76,6 @@ mypy vestaboard
 flake8 vestaboard tests
 ```
 
+Weekly security workflow setup, required secrets, and local audit commands are
+documented in `SECURITY_AUTOMATION.md`.
+

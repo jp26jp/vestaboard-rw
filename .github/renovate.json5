@@ -1,0 +1,21 @@
+{
+  $schema: "https://docs.renovatebot.com/renovate-schema.json",
+  extends: ["security:only-security-updates"],
+  onboarding: false,
+  requireConfig: "optional",
+  dependencyDashboard: true,
+  dependencyDashboardLabels: ["dependencies", "security"],
+  enabledManagers: ["pep621", "pip_requirements", "github-actions"],
+  labels: ["dependencies"],
+  packageRules: [
+    {
+      matchManagers: ["pep621", "pip_requirements"],
+      rangeStrategy: "replace",
+    },
+  ],
+  vulnerabilityAlerts: {
+    labels: ["dependencies", "security"],
+    rangeStrategy: "replace",
+    vulnerabilityFixStrategy: "lowest",
+  },
+}

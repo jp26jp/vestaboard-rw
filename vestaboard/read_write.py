@@ -104,9 +104,7 @@ class ReadWriteClient(BaseClient):
                 layout).
             ApiError: If the API returns a non-success response or unexpected payload.
         """
-        if (text is None and layout is None) or (
-            text is not None and layout is not None
-        ):
+        if text is not None and layout is not None:
             raise ValidationError(
                 "Provide exactly one of `text` or `layout`.",
                 status_code=400,
@@ -123,7 +121,12 @@ class ReadWriteClient(BaseClient):
                 )
             json_body = {"text": text}
         else:
-            assert layout is not None
+            if layout is None:
+                raise ValidationError(
+                    "Provide exactly one of `text` or `layout`.",
+                    status_code=400,
+                    response_data=None,
+                )
             try:
                 layout_list = coerce_layout(layout)
             except (TypeError, ValueError) as exc:
